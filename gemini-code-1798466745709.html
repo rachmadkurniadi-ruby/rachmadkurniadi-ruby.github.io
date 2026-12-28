@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rachmad Kurniadi | HSE Business Intelligence &amp; Analytics</title>
+  <meta name="description" content="HSE Professional with 15+ years of experience combining Zero Harm governance, Power BI Business Intelligence, and Machine Learning risk analytics." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            slatebg: '#0B1120',
+            surface: '#111827',
+            card: '#162033',
+            accent: '#10B981',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #0B1120;
+      color: #E2E8F0;
+    }
+    .glass-nav {
+      background: rgba(11, 17, 32, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+    }
+    .grid-bg {
+      background-image: radial-gradient(rgba(16, 185, 129, 0.12) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+
+  <!-- Navbar -->
+  <header class="glass-nav fixed top-0 left-0 right-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#overview" class="flex items-center gap-2.5 text-white font-bold tracking-tight">
+        <span class="w-8 h-8 rounded-lg bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center text-emerald-400">
+          <i data-lucide="shield-check" class="w-4 h-4"></i>
+        </span>
+        <span>Rachmad Kurniadi</span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+        <a href="#overview" class="hover:text-emerald-400 transition" data-i18n="nav.overview">Overview</a>
+        <a href="#case-studies" class="hover:text-emerald-400 transition" data-i18n="nav.cases">Case Studies</a>
+        <a href="#tech-stack" class="hover:text-emerald-400 transition" data-i18n="nav.tech">Tech Stack</a>
+        <a href="#about" class="hover:text-emerald-400 transition" data-i18n="nav.about">About</a>
+        <a href="#contact" class="hover:text-emerald-400 transition" data-i18n="nav.contact">Contact</a>
+      </nav>
+
+      <!-- Language Toggle + Mobile Button -->
+      <div class="flex items-center gap-3">
+        <div class="inline-flex items-center rounded-lg bg-slate-900 border border-slate-700/80 p-0.5 text-xs font-semibold" role="group" aria-label="Language toggle">
+          <button id="btn-en" onclick="setLang('en')" class="px-2.5 py-1 rounded-md bg-emerald-500 text-slate-950 transition">EN</button>
+          <button id="btn-id" onclick="setLang('id')" class="px-2.5 py-1 rounded-md text-slate-400 hover:text-white transition">ID</button>
+        </div>
+
+        <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-slate-300 hover:bg-slate-800" aria-label="Toggle menu">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-800 bg-slate-950/95 px-4 py-3 space-y-2 text-sm font-medium text-slate-300">
+      <a href="#overview" class="block py-2 hover:text-emerald-400" data-i18n="nav.overview">Overview</a>
+      <a href="#case-studies" class="block py-2 hover:text-emerald-400" data-i18n="nav.cases">Case Studies</a>
+      <a href="#tech-stack" class="block py-2 hover:text-emerald-400" data-i18n="nav.tech">Tech Stack</a>
+      <a href="#about" class="block py-2 hover:text-emerald-400" data-i18n="nav.about">About</a>
+      <a href="#contact" class="block py-2 hover:text-emerald-400" data-i18n="nav.contact">Contact</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="overview" class="relative pt-32 pb-20 md:pt-40 md:pb-24 overflow-hidden grid-bg">
+    <div class="absolute inset-0 bg-gradient-to-b from-emerald-500/5 via-transparent to-slatebg pointer-events-none"></div>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-semibold tracking-wide uppercase mb-6">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+          <span data-i18n="hero.eyebrow">HSE Professional • Data Analytics • Machine Learning</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-tight mb-6" data-i18n="hero.headline">
+          Turning 10 Years of HSE Data Into Proactive Risk Decisions
+        </h1>
+
+        <p class="text-base sm:text-lg text-slate-300 leading-relaxed mb-8 max-w-2xl" data-i18n="hero.subheadline">
+          I help industrial, mining, and construction operations move beyond reactive Excel spreadsheets—building Business Intelligence dashboards, anomaly detection, and predictive risk models anchored in Zero Harm and ISO 45001 discipline.
+        </p>
+
+        <div class="flex flex-wrap gap-3.5">
+          <a href="#case-studies" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-sm transition shadow-lg shadow-emerald-500/20">
+            <span data-i18n="hero.btnPrimary">Explore Case Studies</span>
+            <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+          </a>
+          <!-- Ganti href="#" dengan tautan file PDF Executive Summary Anda -->
+          <a href="#" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-white font-semibold text-sm transition">
+            <i data-lucide="file-text" class="w-4 h-4 text-emerald-400"></i>
+            <span data-i18n="hero.btnSecondary">Download Executive Summary (PDF)</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Core Capability Strip -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-16">
+        <div class="rounded-2xl bg-surface/90 border border-slate-800 p-6 hover:border-emerald-500/40 transition">
+          <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center mb-4">
+            <i data-lucide="hard-hat" class="w-5 h-5"></i>
+          </div>
+          <h3 class="text-white font-semibold text-base mb-2" data-i18n="cap.1.title">HSE Governance &amp; Field Context</h3>
+          <p class="text-sm text-slate-400 leading-relaxed" data-i18n="cap.1.desc">
+            15+ years across mining, ship construction, and industrial sectors. ISO 45001 Lead Auditor focused on risk-based thinking and practical operational controls.
+          </p>
+        </div>
+
+        <div class="rounded-2xl bg-surface/90 border border-slate-800 p-6 hover:border-emerald-500/40 transition">
+          <div class="w-10 h-10 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center mb-4">
+            <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+          </div>
+          <h3 class="text-white font-semibold text-base mb-2" data-i18n="cap.2.title">HSE Business Intelligence</h3>
+          <p class="text-sm text-slate-400 leading-relaxed" data-i18n="cap.2.desc">
+            Transforming fragmented logs and internal databases into executive-ready, self-service Power BI dashboards.
+          </p>
+        </div>
+
+        <div class="rounded-2xl bg-surface/90 border border-slate-800 p-6 hover:border-emerald-500/40 transition">
+          <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center mb-4">
+            <i data-lucide="radar" class="w-5 h-5"></i>
+          </div>
+          <h3 class="text-white font-semibold text-base mb-2" data-i18n="cap.3.title">Predictive Risk Analytics</h3>
+          <p class="text-sm text-slate-400 leading-relaxed" data-i18n="cap.3.desc">
+            Applying Python and machine learning to surface hidden incident anomalies and highlight short-term high-risk work zones.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Case Studies Section -->
+  <section id="case-studies" class="py-20 border-t border-slate-800/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+      <div class="max-w-2xl">
+        <p class="text-emerald-400 text-xs font-bold uppercase tracking-widest mb-2" data-i18n="cases.kicker">Selected Portfolio</p>
+        <h2 class="text-2xl sm:text-4xl font-bold text-white tracking-tight" data-i18n="cases.heading">HSE Business Intelligence Case Studies</h2>
+      </div>
+
+      <!-- CASE STUDY 1 (FLAGSHIP) -->
+      <article class="rounded-3xl bg-surface border border-slate-800 overflow-hidden shadow-2xl shadow-black/20">
+        <div class="p-6 sm:p-10 border-b border-slate-800">
+          <div class="flex flex-wrap items-center gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs font-semibold" data-i18n="cs1.tag1">Flagship Case Study</span>
+            <span class="px-3 py-1 rounded-full bg-slate-800 text-slate-300 text-xs font-medium" data-i18n="cs1.tag2">Data Engineering • Power BI • Machine Learning</span>
+          </div>
+          <h3 class="text-2xl sm:text-3xl font-bold text-white tracking-tight mb-3" data-i18n="cs1.title">
+            From Fragmented 10-Year Spreadsheets to Predictive Risk Intelligence
+          </h3>
+          <p class="text-slate-300 text-sm sm:text-base max-w-3xl leading-relaxed" data-i18n="cs1.summary">
+            An end-to-end 4-layer analytics pipeline consolidating a decade of incident statistics into executive dashboards, anomaly alerts, and 7/14-day risk forecasts.
+          </p>
+        </div>
+
+        <!-- Architecture Diagram -->
+        <div class="px-6 sm:px-10 py-6 bg-slate-950/60 border-b border-slate-800">
+          <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-4" data-i18n="cs1.archLabel">4-Layer Data Maturity Pipeline</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="rounded-xl bg-card border border-slate-700/70 p-4">
+              <div class="text-emerald-400 text-xs font-bold mb-1">LAYER 1</div>
+              <div class="text-white font-semibold text-sm mb-1" data-i18n="cs1.l1.short">Data Engineering</div>
+              <div class="text-xs text-slate-400" data-i18n="cs1.l1.sub">10-year Excel logs → Clean Single Source of Truth</div>
+            </div>
+            <div class="rounded-xl bg-card border border-slate-700/70 p-4">
+              <div class="text-cyan-400 text-xs font-bold mb-1">LAYER 2</div>
+              <div class="text-white font-semibold text-sm mb-1" data-i18n="cs1.l2.short">Descriptive BI</div>
+              <div class="text-xs text-slate-400" data-i18n="cs1.l2.sub">Self-service Power BI Executive Dashboard</div>
+            </div>
+            <div class="rounded-xl bg-card border border-slate-700/70 p-4">
+              <div class="text-amber-400 text-xs font-bold mb-1">LAYER 3</div>
+              <div class="text-white font-semibold text-sm mb-1" data-i18n="cs1.l3.short">Diagnostic ML</div>
+              <div class="text-xs text-slate-400" data-i18n="cs1.l3.sub">Anomaly Detection on Hidden Spikes</div>
+            </div>
+            <div class="rounded-xl bg-card border border-slate-700/70 p-4">
+              <div class="text-rose-400 text-xs font-bold mb-1">LAYER 4</div>
+              <div class="text-white font-semibold text-sm mb-1" data-i18n="cs1.l4.short">Predictive ML</div>
+              <div class="text-xs text-slate-400" data-i18n="cs1.l4.sub">7 &amp; 14-Day Location Risk Forecast</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Detailed Grid -->
+        <div class="p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <div class="space-y-6">
+            <div>
+              <h4 class="text-white font-semibold text-base mb-2 flex items-center gap-2">
+                <i data-lucide="alert-circle" class="w-4 h-4 text-rose-400"></i>
+                <span data-i18n="cs1.prob.title">1. The Business Problem</span>
+              </h4>
+              <p class="text-sm text-slate-300 leading-relaxed" data-i18n="cs1.prob.body">
+                A decade of incident records sat in separate, inconsistently formatted files. Accessing historical trends required manual compilation and ad-hoc requests, causing delayed reporting and limiting management's ability to spot recurring risk patterns early.
+              </p>
+            </div>
+
+            <div>
+              <h4 class="text-white font-semibold text-base mb-3 flex items-center gap-2">
+                <i data-lucide="layers" class="w-4 h-4 text-emerald-400"></i>
+                <span data-i18n="cs1.sol.title">2. Solution Architecture</span>
+              </h4>
+              <ul class="space-y-2.5 text-sm text-slate-300">
+                <li data-i18n="cs1.sol.1">• <strong class="text-white">Layer 1 — Data Engineering &amp; Standardization:</strong> Consolidated 10 years of fragmented records into one clean, categorized dataset with standardized incident taxonomy.</li>
+                <li data-i18n="cs1.sol.2">• <strong class="text-white">Layer 2 — Descriptive BI (Power BI):</strong> Replaced manual by-request Excel reports with an interactive, self-service Power BI dashboard accessible to management and executives.</li>
+                <li data-i18n="cs1.sol.3">• <strong class="text-white">Layer 3 — Diagnostic Analytics (Anomaly Detection):</strong> Built an unsupervised machine learning model to detect unusual incident spikes and hidden pattern shifts that monthly averages mask.</li>
+                <li data-i18n="cs1.sol.4">• <strong class="text-white">Layer 4 — Predictive Analytics (7 &amp; 14-Day Forecast):</strong> Developed a short-horizon risk scoring model identifying locations with elevated incident probability over the next 7 and 14 days to prioritize supervision.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="space-y-6">
+            <div>
+              <h4 class="text-white font-semibold text-base mb-3 flex items-center gap-2">
+                <i data-lucide="cpu" class="w-4 h-4 text-cyan-400"></i>
+                <span data-i18n="cs1.meth.title">3. Methodology &amp; Technical Rigor</span>
+              </h4>
+              <ul class="space-y-2.5 text-sm text-slate-300">
+                <li data-i18n="cs1.meth.1">• <strong class="text-white">Data Hygiene:</strong> Deduplication, missing-value handling, and consistent date, location, and category mapping across 10 years of logs.</li>
+                <li data-i18n="cs1.meth.2">• <strong class="text-white">Anomaly Detection:</strong> Statistical / ML rolling baseline (adjust to exact algorithm used, e.g., Isolation Forest / Z-score) separating random noise from significant risk surges.</li>
+                <li data-i18n="cs1.meth.3">• <strong class="text-white">Forecast Validation:</strong> Time-series validation designed for imbalanced incident data, prioritizing precision, recall, and false-alarm balance.</li>
+              </ul>
+            </div>
+
+            <div class="rounded-2xl bg-emerald-500/5 border border-emerald-500/20 p-5">
+              <h4 class="text-emerald-300 font-semibold text-base mb-3 flex items-center gap-2">
+                <i data-lucide="trending-up" class="w-4 h-4"></i>
+                <span data-i18n="cs1.imp.title">4. Operational Impact</span>
+              </h4>
+              <ul class="space-y-2 text-sm text-slate-200">
+                <li data-i18n="cs1.imp.1">• Reduced manual ad-hoc bottlenecks for management incident reviews.</li>
+                <li data-i18n="cs1.imp.2">• Enabled self-service trend filtering by period, location, and incident category for leadership.</li>
+                <li data-i18n="cs1.imp.3">• Shifted supervision briefings from backward-looking recaps to forward-looking, location-focused interventions.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Privacy / Synthetic Data Notice -->
+        <div class="px-6 sm:px-10 py-4 bg-slate-950/70 border-t border-slate-800 flex items-start gap-2.5 text-xs text-slate-400">
+          <i data-lucide="lock" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
+          <span data-i18n="cs1.privacy">All future visuals and demo previews for this case study use synthetic demo data replicating general statistical patterns. No proprietary or confidential company records are published.</span>
+        </div>
+      </article>
+
+      <!-- CASE STUDY 2 -->
+      <article class="rounded-3xl bg-surface border border-slate-800 overflow-hidden shadow-2xl shadow-black/20">
+        <div class="p-6 sm:p-10 border-b border-slate-800">
+          <div class="flex flex-wrap items-center gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-500/40 text-cyan-300 text-xs font-semibold" data-i18n="cs2.tag1">Operational BI</span>
+            <span class="px-3 py-1 rounded-full bg-slate-800 text-slate-300 text-xs font-medium" data-i18n="cs2.tag2">Database Integration • Power BI • Leading Indicators</span>
+          </div>
+          <h3 class="text-2xl sm:text-3xl font-bold text-white tracking-tight mb-3" data-i18n="cs2.title">
+            Real-Time Hazard Report Dashboard for Proactive Intervention
+          </h3>
+          <p class="text-slate-300 text-sm sm:text-base max-w-3xl leading-relaxed" data-i18n="cs2.summary">
+            Connecting directly to an internal application database to give executives live visibility into hazard trends, reporting volume, and closure performance.
+          </p>
+        </div>
+
+        <div class="p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div class="rounded-2xl bg-card border border-slate-800 p-5">
+            <h4 class="text-white font-semibold text-sm mb-2 flex items-center gap-2">
+              <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-400"></i>
+              <span data-i18n="cs2.prob.title">1. The Business Problem</span>
+            </h4>
+            <p class="text-sm text-slate-300 leading-relaxed" data-i18n="cs2.prob.body">
+              Lagging indicators (incidents) only show what has already gone wrong. Hazard reports were stored in an internal application, but raw database tables were difficult for management to interpret quickly or act on before risks escalated.
+            </p>
+          </div>
+
+          <div class="rounded-2xl bg-card border border-slate-800 p-5">
+            <h4 class="text-white font-semibold text-sm mb-2 flex items-center gap-2">
+              <i data-lucide="database" class="w-4 h-4 text-cyan-400"></i>
+              <span data-i18n="cs2.sol.title">2. Solution</span>
+            </h4>
+            <p class="text-sm text-slate-300 leading-relaxed" data-i18n="cs2.sol.body">
+              Built an interactive Power BI dashboard connected directly to the internal application database. Designed executive views tracking hazard categories, high-frequency zones, reporting velocity, and follow-up closure status.
+            </p>
+          </div>
+
+          <div class="rounded-2xl bg-emerald-500/5 border border-emerald-500/20 p-5">
+            <h4 class="text-emerald-300 font-semibold text-sm mb-2 flex items-center gap-2">
+              <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+              <span data-i18n="cs2.imp.title">3. Operational Impact</span>
+            </h4>
+            <ul class="space-y-1.5 text-sm text-slate-200">
+              <li data-i18n="cs2.imp.1">• Direct, on-demand executive access to leading indicators.</li>
+              <li data-i18n="cs2.imp.2">• Clear visibility into overdue controls and recurring field exposure zones.</li>
+              <li data-i18n="cs2.imp.3">• Faster, data-backed decisions in daily and weekly HSE reviews.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Tech Stack & Domain Strip -->
+  <section id="tech-stack" class="py-16 border-t border-slate-800/80 bg-slate-950/40">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div>
+          <h3 class="text-white font-semibold text-lg mb-4 flex items-center gap-2">
+            <i data-lucide="shield" class="w-5 h-5 text-emerald-400"></i>
+            <span data-i18n="tech.hseTitle">HSE Standards &amp; Frameworks</span>
+          </h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-lg bg-surface border border-slate-700 text-slate-200 text-xs font-medium">ISO 45001 (Lead Auditor)</span>
+            <span class="px-3 py-1.5 rounded-lg bg-surface border border-slate-700 text-slate-200 text-xs font-medium">Zero Harm</span>
+            <span class="px-3 py-1.5 rounded-lg bg-surface border border-slate-700 text-slate-200 text-xs font-medium">Risk-Based Thinking</span>
+            <span class="px-3 py-1.5 rounded-lg bg-surface border border-slate-700 text-slate-200 text-xs font-medium">ICAM Investigation</span>
+            <span class="px-3 py-1.5 rounded-lg bg-surface border border-slate-700 text-slate-200 text-xs font-medium">OSHA LOTO</span>
+            <span class="px-3 py-1.5 rounded-lg bg-surface border border-slate-700 text-slate-200 text-xs font-medium">WWTP / PERTEK / RINTEK</span>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-white font-semibold text-lg mb-4 flex items-center gap-2">
+            <i data-lucide="code-2" class="w-5 h-5 text-cyan-400"></i>
+            <span data-i18n="tech.dataTitle">Data, BI &amp; Automation Stack</span>
+          </h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-lg bg-surface border border-slate-700 text-slate-200 text-xs font-medium">Python</span>
+            <span class="px-3 py-1.5 rounded-lg bg-surface border border-slate-700 text-slate-200 text-xs font-medium">Power BI</span>
+            <span class="px-3 py-1.5 rounded-lg bg-surface border border-slate-700 text-slate-200 text-xs font-medium">SQL / Database Integration</span>
+            <span class="px-3 py-1.5 rounded-lg bg-surface border border-slate-700 text-slate-200 text-xs font-medium">Anomaly Detection</span>
+            <span class="px-3 py-1.5 rounded-lg bg-surface border border-slate-700 text-slate-200 text-xs font-medium">Time-Series Forecasting</span>
+            <span class="px-3 py-1.5 rounded-lg bg-surface border border-slate-700 text-slate-200 text-xs font-medium">Google Apps Script</span>
+            <span class="px-3 py-1.5 rounded-lg bg-surface border border-slate-700 text-slate-200 text-xs font-medium">GitHub Pages</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About & Contact -->
+  <section id="about" class="py-20 border-t border-slate-800/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      <div class="lg:col-span-7">
+        <p class="text-emerald-400 text-xs font-bold uppercase tracking-widest mb-2" data-i18n="about.kicker">Profile</p>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight mb-4" data-i18n="about.heading">About Rachmad Kurniadi</h2>
+        <p class="text-slate-300 leading-relaxed text-sm sm:text-base" data-i18n="about.body">
+          HSE professional with 15+ years of experience implementing management systems, compliance auditing, and operational risk control across mining, ship construction, and industrial operations. I combine field HSE judgment with data analytics and machine learning so technology solves real safety problems—not just theoretical dashboards.
+        </p>
+      </div>
+
+      <div id="contact" class="lg:col-span-5 rounded-3xl bg-surface border border-slate-800 p-6 sm:p-8">
+        <h3 class="text-white font-bold text-lg mb-4" data-i18n="contact.heading">Open for HSE Leadership, Analytics &amp; Advisory Discussions</h3>
+        <div class="space-y-3 text-sm">
+          <a href="mailto:rachmadkurniadi@gmail.com" class="flex items-center gap-3 p-3 rounded-xl bg-slate-900/70 border border-slate-800 hover:border-emerald-500/40 text-slate-200 transition">
+            <i data-lucide="mail" class="w-4 h-4 text-emerald-400"></i>
+            <span>rachmadkurniadi@gmail.com</span>
+          </a>
+          <a href="https://linkedin.com/in/rachmad-kurniadi/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 p-3 rounded-xl bg-slate-900/70 border border-slate-800 hover:border-emerald-500/40 text-slate-200 transition">
+            <i data-lucide="linkedin" class="w-4 h-4 text-cyan-400"></i>
+            <span>linkedin.com/in/rachmad-kurniadi</span>
+          </a>
+          <a href="https://github.com/rachmadkurniadi-ruby" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 p-3 rounded-xl bg-slate-900/70 border border-slate-800 hover:border-emerald-500/40 text-slate-200 transition">
+            <i data-lucide="github" class="w-4 h-4 text-slate-300"></i>
+            <span>github.com/rachmadkurniadi-ruby</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800/80 py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+      <p data-i18n="footer.text">© 2026 Rachmad Kurniadi. All charts, location labels, and metrics shown in demo previews are anonymized or synthetic for confidentiality compliance.</p>
+    </div>
+  </footer>
+
+  <!-- Translations & Interactive Logic -->
+  <script>
+    const translations = {
+      en: {
+        "nav.overview": "Overview",
+        "nav.cases": "Case Studies",
+        "nav.tech": "Tech Stack",
+        "nav.about": "About",
+        "nav.contact": "Contact",
+        "hero.eyebrow": "HSE Professional • Data Analytics • Machine Learning",
+        "hero.headline": "Turning 10 Years of HSE Data Into Proactive Risk Decisions",
+        "hero.subheadline": "I help industrial, mining, and construction operations move beyond reactive Excel spreadsheets—building Business Intelligence dashboards, anomaly detection, and predictive risk models anchored in Zero Harm and ISO 45001 discipline.",
+        "hero.btnPrimary": "Explore Case Studies",
+        "hero.btnSecondary": "Download Executive Summary (PDF)",
+        "cap.1.title": "HSE Governance & Field Context",
+        "cap.1.desc": "15+ years across mining, ship construction, and industrial sectors. ISO 45001 Lead Auditor focused on risk-based thinking and practical operational controls.",
+        "cap.2.title": "HSE Business Intelligence",
+        "cap.2.desc": "Transforming fragmented logs and internal databases into executive-ready, self-service Power BI dashboards.",
+        "cap.3.title": "Predictive Risk Analytics",
+        "cap.3.desc": "Applying Python and machine learning to surface hidden incident anomalies and highlight short-term high-risk work zones.",
+        "cases.kicker": "Selected Portfolio",
+        "cases.heading": "HSE Business Intelligence Case Studies",
+        "cs1.tag1": "Flagship Case Study",
+        "cs1.tag2": "Data Engineering • Power BI • Machine Learning",
+        "cs1.title": "From Fragmented 10-Year Spreadsheets to Predictive Risk Intelligence",
+        "cs1.summary": "An end-to-end 4-layer analytics pipeline consolidating a decade of incident statistics into executive dashboards, anomaly alerts, and 7/14-day risk forecasts.",
+        "cs1.archLabel": "4-Layer Data Maturity Pipeline",
+        "cs1.l1.short": "Data Engineering",
+        "cs1.l1.sub": "10-year Excel logs → Clean Single Source of Truth",
+        "cs1.l2.short": "Descriptive BI",
+        "cs1.l2.sub": "Self-service Power BI Executive Dashboard",
+        "cs1.l3.short": "Diagnostic ML",
+        "cs1.l3.sub": "Anomaly Detection on Hidden Spikes",
+        "cs1.l4.short": "Predictive ML",
+        "cs1.l4.sub": "7 & 14-Day Location Risk Forecast",
+        "cs1.prob.title": "1. The Business Problem",
+        "cs1.prob.body": "A decade of incident records sat in separate, inconsistently formatted files. Accessing historical trends required manual compilation and ad-hoc requests, causing delayed reporting and limiting management's ability to spot recurring risk patterns early.",
+        "cs1.sol.title": "2. Solution Architecture",
+        "cs1.sol.1": "• <strong class=\"text-white\">Layer 1 — Data Engineering & Standardization:</strong> Consolidated 10 years of fragmented records into one clean, categorized dataset with standardized incident taxonomy.",
+        "cs1.sol.2": "• <strong class=\"text-white\">Layer 2 — Descriptive BI (Power BI):</strong> Replaced manual by-request Excel reports with an interactive, self-service Power BI dashboard accessible to management and executives.",
+        "cs1.sol.3": "• <strong class=\"text-white\">Layer 3 — Diagnostic Analytics (Anomaly Detection):</strong> Built an unsupervised machine learning model to detect unusual incident spikes and hidden pattern shifts that monthly averages mask.",
+        "cs1.sol.4": "• <strong class=\"text-white\">Layer 4 — Predictive Analytics (7 & 14-Day Forecast):</strong> Developed a short-horizon risk scoring model identifying locations with elevated incident probability over the next 7 and 14 days to prioritize supervision.",
+        "cs1.meth.title": "3. Methodology & Technical Rigor",
+        "cs1.meth.1": "• <strong class=\"text-white\">Data Hygiene:</strong> Deduplication, missing-value handling, and consistent date, location, and category mapping across 10 years of logs.",
+        "cs1.meth.2": "• <strong class=\"text-white\">Anomaly Detection:</strong> Statistical / ML rolling baseline (adjust to exact algorithm used, e.g., Isolation Forest / Z-score) separating random noise from significant risk surges.",
+        "cs1.meth.3": "• <strong class=\"text-white\">Forecast Validation:</strong> Time-series validation designed for imbalanced incident data, prioritizing precision, recall, and false-alarm balance.",
+        "cs1.imp.title": "4. Operational Impact",
+        "cs1.imp.1": "• Reduced manual ad-hoc bottlenecks for management incident reviews.",
+        "cs1.imp.2": "• Enabled self-service trend filtering by period, location, and incident category for leadership.",
+        "cs1.imp.3": "• Shifted supervision briefings from backward-looking recaps to forward-looking, location-focused interventions.",
+        "cs1.privacy": "All future visuals and demo previews for this case study use synthetic demo data replicating general statistical patterns. No proprietary or confidential company records are published.",
+        "cs2.tag1": "Operational BI",
+        "cs2.tag2": "Database Integration • Power BI • Leading Indicators",
+        "cs2.title": "Real-Time Hazard Report Dashboard for Proactive Intervention",
+        "cs2.summary": "Connecting directly to an internal application database to give executives live visibility into hazard trends, reporting volume, and closure performance.",
+        "cs2.prob.title": "1. The Business Problem",
+        "cs2.prob.body": "Lagging indicators (incidents) only show what has already gone wrong. Hazard reports were stored in an internal application, but raw database tables were difficult for management to interpret quickly or act on before risks escalated.",
+        "cs2.sol.title": "2. Solution",
+        "cs2.sol.body": "Built an interactive Power BI dashboard connected directly to the internal application database. Designed executive views tracking hazard categories, high-frequency zones, reporting velocity, and follow-up closure status.",
+        "cs2.imp.title": "3. Operational Impact",
+        "cs2.imp.1": "• Direct, on-demand executive access to leading indicators.",
+        "cs2.imp.2": "• Clear visibility into overdue controls and recurring field exposure zones.",
+        "cs2.imp.3": "• Faster, data-backed decisions in daily and weekly HSE reviews.",
+        "tech.hseTitle": "HSE Standards & Frameworks",
+        "tech.dataTitle": "Data, BI & Automation Stack",
+        "about.kicker": "Profile",
+        "about.heading": "About Rachmad Kurniadi",
+        "about.body": "HSE professional with 15+ years of experience implementing management systems, compliance auditing, and operational risk control across mining, ship construction, and industrial operations. I combine field HSE judgment with data analytics and machine learning so technology solves real safety problems—not just theoretical dashboards.",
+        "contact.heading": "Open for HSE Leadership, Analytics & Advisory Discussions",
+        "footer.text": "© 2026 Rachmad Kurniadi. All charts, location labels, and metrics shown in demo previews are anonymized or synthetic for confidentiality compliance."
+      },
+      id: {
+        "nav.overview": "Ringkasan",
+        "nav.cases": "Studi Kasus",
+        "nav.tech": "Keahlian",
+        "nav.about": "Tentang",
+        "nav.contact": "Kontak",
+        "hero.eyebrow": "Profesional HSE • Data Analytics • Machine Learning",
+        "hero.headline": "Mengubah 10 Tahun Data HSE Menjadi Keputusan Pencegahan Risiko",
+        "hero.subheadline": "Saya membantu operasional pertambangan, konstruksi kapal, dan industri beralih dari laporan Excel reaktif ke sistem Business Intelligence, deteksi anomali, dan prediksi risiko yang berlandaskan prinsip Zero Harm serta ISO 45001.",
+        "hero.btnPrimary": "Lihat Studi Kasus",
+        "hero.btnSecondary": "Unduh Ringkasan Eksekutif (PDF)",
+        "cap.1.title": "Tata Kelola & Konteks Lapangan HSE",
+        "cap.1.desc": "Pengalaman lebih dari 15 tahun di sektor pertambangan, galangan kapal, dan industri. Lead Auditor ISO 45001 dengan fokus pada risk-based thinking dan kontrol operasional nyata.",
+        "cap.2.title": "HSE Business Intelligence",
+        "cap.2.desc": "Mengubah data tersebar dan database internal menjadi dashboard Power BI self-service yang mudah dipahami manajemen dan eksekutif.",
+        "cap.3.title": "Analitik Risiko Prediktif",
+        "cap.3.desc": "Memanfaatkan Python dan machine learning untuk menangkap anomali tersembunyi serta memetakan lokasi berisiko tinggi dalam jangka pendek.",
+        "cases.kicker": "Portofolio Pilihan",
+        "cases.heading": "Studi Kasus HSE Business Intelligence",
+        "cs1.tag1": "Studi Kasus Utama",
+        "cs1.tag2": "Data Engineering • Power BI • Machine Learning",
+        "cs1.title": "Dari 10 Tahun File Excel Terpisah ke Sistem Prediksi Risiko HSE",
+        "cs1.summary": "Pipeline analitik 4 lapis yang mengonsolidasi satu dekade statistik insiden menjadi dashboard eksekutif, deteksi anomali, dan prediksi risiko 7 serta 14 hari ke depan.",
+        "cs1.archLabel": "Pipeline Kematangan Data 4 Lapis",
+        "cs1.l1.short": "Data Engineering",
+        "cs1.l1.sub": "Log Excel 10 tahun → Single Source of Truth",
+        "cs1.l2.short": "Descriptive BI",
+        "cs1.l2.sub": "Dashboard Eksekutif Power BI Self-Service",
+        "cs1.l3.short": "Diagnostic ML",
+        "cs1.l3.sub": "Deteksi Anomali Lonjakan Tersembunyi",
+        "cs1.l4.short": "Predictive ML",
+        "cs1.l4.sub": "Prediksi Risiko Lokasi 7 & 14 Hari",
+        "cs1.prob.title": "1. Masalah Bisnis",
+        "cs1.prob.body": "Data statistik insiden selama 10 tahun tersimpan di berbagai file terpisah dengan format yang tidak seragam. Akses histori membutuhkan kompilasi manual dan permintaan ad-hoc, sehingga memperlambat evaluasi serta menyulitkan manajemen membaca pola risiko berulang lebih dini.",
+        "cs1.sol.title": "2. Arsitektur Solusi",
+        "cs1.sol.1": "• <strong class=\"text-white\">Lapis 1 — Data Engineering & Standardisasi:</strong> Menggabungkan 10 tahun data terpisah menjadi satu sumber data bersih dan terkategorisasi (Single Source of Truth).",
+        "cs1.sol.2": "• <strong class=\"text-white\">Lapis 2 — Descriptive BI (Power BI):</strong> Mengganti laporan Excel manual (by request) dengan dashboard Power BI interaktif yang dapat diakses langsung oleh manajemen dan eksekutif.",
+        "cs1.sol.3": "• <strong class=\"text-white\">Lapis 3 — Diagnostic Analytics (Anomaly Detection):</strong> Membangun model machine learning untuk mendeteksi lonjakan insiden atau pergeseran pola tidak wajar yang tertutup oleh rata-rata bulanan.",
+        "cs1.sol.4": "• <strong class=\"text-white\">Lapis 4 — Predictive Analytics (Prediksi 7 & 14 Hari):</strong> Mengembangkan model prediksi risiko jangka pendek untuk mengidentifikasi lokasi berpotensi tinggi dalam 7 dan 14 hari ke depan agar pengawasan lebih tepat sasaran.",
+        "cs1.meth.title": "3. Metodologi & Validasi Teknis",
+        "cs1.meth.1": "• <strong class=\"text-white\">Pembersihan Data:</strong> Deduplikasi, penanganan data kosong, serta penyeragaman taksonomi tanggal, lokasi, dan kategori insiden lintas 10 tahun.",
+        "cs1.meth.2": "• <strong class=\"text-white\">Deteksi Anomali:</strong> Baseline statistik / ML (sesuaikan dengan algoritma yang dipakai, mis. Isolation Forest / Z-score) untuk memisahkan variasi acak dari lonjakan risiko signifikan.",
+        "cs1.meth.3": "• <strong class=\"text-white\">Validasi Prediksi:</strong> Evaluasi time-series yang mempertimbangkan ketimpangan data insiden (imbalanced data) dengan fokus pada precision, recall, dan tingkat false alarm.",
+        "cs1.imp.title": "4. Dampak Operasional",
+        "cs1.imp.1": "• Mengurangi hambatan laporan manual ad-hoc untuk rapat evaluasi manajemen.",
+        "cs1.imp.2": "• Memberikan akses self-service bagi eksekutif untuk memfilter tren berdasarkan periode, lokasi, dan kategori insiden.",
+        "cs1.imp.3": "• Menggeser koordinasi HSE dari sekadar evaluasi masa lalu ke intervensi pencegahan berbasis lokasi prioritas.",
+        "cs1.privacy": "Seluruh visual dan pratinjau demo untuk studi kasus ini menggunakan data sintetis (dummy data) yang meniru pola statistik umum. Tidak ada data rahasia perusahaan yang dipublikasikan.",
+        "cs2.tag1": "Operational BI",
+        "cs2.tag2": "Integrasi Database • Power BI • Leading Indicators",
+        "cs2.title": "Dashboard Hazard Report Interaktif untuk Intervensi Proaktif",
+        "cs2.summary": "Integrasi langsung dengan database aplikasi internal untuk memantau tren laporan bahaya, area kritis, dan status tindak lanjut secara cepat bagi manajemen.",
+        "cs2.prob.title": "1. Masalah Bisnis",
+        "cs2.prob.body": "Indikator insiden (lagging indicator) hanya menunjukkan masalah setelah terjadi. Laporan bahaya sebenarnya sudah tercatat di aplikasi internal, namun tabel mentahnya menyulitkan manajemen melihat tren dan bertindak sebelum risiko membesar.",
+        "cs2.sol.title": "2. Solusi",
+        "cs2.sol.body": "Membangun dashboard Power BI interaktif yang terhubung langsung ke database aplikasi internal. Visualisasi difokuskan pada kategori bahaya, zona pelaporan tertinggi, kecepatan pelaporan, dan status penutupan temuan.",
+        "cs2.imp.title": "3. Dampak Operasional",
+        "cs2.imp.1": "• Akses langsung manajemen dan eksekutif ke leading indicator tanpa menunggu rekap manual.",
+        "cs2.imp.2": "• Visibilitas jelas terhadap temuan tertunda (overdue) dan area paparan risiko berulang.",
+        "cs2.imp.3": "• Pengambilan keputusan lebih cepat dalam rapat harian maupun mingguan HSE.",
+        "tech.hseTitle": "Standar & Kerangka Kerja HSE",
+        "tech.dataTitle": "Data, BI & Otomatisasi",
+        "about.kicker": "Profil",
+        "about.heading": "Tentang Rachmad Kurniadi",
+        "about.body": "Profesional HSE dengan pengalaman lebih dari 15 tahun dalam implementasi sistem manajemen, audit kepatuhan, dan pengendalian risiko operasional di sektor pertambangan, konstruksi kapal, dan industri. Saya menggabungkan pengalaman praktis HSE lapangan dengan analisis data dan machine learning agar teknologi benar-benar menjawab kebutuhan keselamatan kerja, bukan sekadar menghasilkan grafik.",
+        "contact.heading": "Terbuka untuk Diskusi Kepemimpinan HSE, Analitik Data & Konsultasi",
+        "footer.text": "© 2026 Rachmad Kurniadi. Seluruh grafik, nama lokasi, dan angka pada tampilan demo telah dianonimkan atau menggunakan data sintetis untuk menjaga kerahasiaan data."
+      }
+    };
+
+    function setLang(lang) {
+      document.documentElement.lang = lang;
+      const btnEn = document.getElementById('btn-en');
+      const btnId = document.getElementById('btn-id');
+
+      if (lang === 'en') {
+        btnEn.className = "px-2.5 py-1 rounded-md bg-emerald-500 text-slate-950 transition";
+        btnId.className = "px-2.5 py-1 rounded-md text-slate-400 hover:text-white transition";
+      } else {
+        btnId.className = "px-2.5 py-1 rounded-md bg-emerald-500 text-slate-950 transition";
+        btnEn.className = "px-2.5 py-1 rounded-md text-slate-400 hover:text-white transition";
+      }
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[lang][key]) {
+          el.innerHTML = translations[lang][key];
+        }
+      });
+    }
+
+    // Mobile menu toggle
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Initialize Lucide icons
+    lucide.createIcons();
+  </script>
+</body>
+</html>
