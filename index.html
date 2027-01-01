@@ -110,7 +110,7 @@
             <span data-i18n="hero.btnPrimary">Explore Case Studies</span>
             <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
           </a>
-          <button type="button" onclick="openPdfModal()" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-white font-semibold text-sm transition cursor-pointer">
+          <button type="button" onclick="openPdfModal('assets/Executive%20Summary%20-%20Rachmad%20Kurniadi%20%28HSE%20BI%20%26%20Risk%20Analytics%29.pdf', 'Executive Summary — Rachmad Kurniadi')" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-white font-semibold text-sm transition cursor-pointer">
             <i data-lucide="file-text" class="w-4 h-4 text-emerald-400"></i>
             <span data-i18n="hero.btnSecondary">View Executive Summary (PDF)</span>
           </button>
@@ -276,8 +276,26 @@
               </div>
             </button>
           </div>
+
+          <!-- ML & Risk Prediction Document (PDF) -->
+          <div class="mt-4 rounded-2xl border border-slate-700/80 bg-slate-900/70 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-emerald-500/40 transition">
+            <div class="flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-400 flex items-center justify-center shrink-0">
+                <i data-lucide="file-text" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <p class="text-xs font-semibold text-emerald-400 uppercase tracking-wider mb-0.5" data-i18n="cs1.docLabel">Technical Documentation (PDF)</p>
+                <h5 class="text-white font-semibold text-sm sm:text-base">RMS OHS Risk Prediction System</h5>
+                <p class="text-xs text-slate-400 mt-0.5" data-i18n="cs1.docDesc">Summary of the machine learning anomaly detection &amp; 7/14-day risk prediction system.</p>
+              </div>
+            </div>
+            <button type="button" onclick="openPdfModal('assets/RMS%20OHS%20Risk%20Prediction%20System.pdf', 'RMS OHS Risk Prediction System')" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 text-xs sm:text-sm font-semibold transition shrink-0 cursor-pointer">
+              <i data-lucide="eye" class="w-4 h-4"></i>
+              <span data-i18n="cs1.docBtn">View Document</span>
+            </button>
+          </div>
         </div>
-        
+
         <!-- Privacy / Synthetic Data Notice -->
         <div class="px-6 sm:px-10 py-4 bg-slate-950/70 border-t border-slate-800 flex items-start gap-2.5 text-xs text-slate-400">
           <i data-lucide="lock" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
@@ -338,13 +356,13 @@
         <div class="px-6 sm:px-10 pb-8">
           <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3" data-i18n="cs2.visualLabel">Dashboard Preview (Synthetic Demo Data — Click to Zoom)</p>
           <button type="button" onclick="openImgModal('assets/hazard-dashboard.png', 'Real-Time Hazard Report Dashboard')" class="w-full group relative rounded-2xl overflow-hidden border border-slate-700/80 bg-slate-950 text-left hover:border-cyan-500/50 transition cursor-zoom-in">
-            <img src="assets/hazard-dashboard.png" alt="Real-Time Hazard Report Dashboard" class="w-full h-auto max-h-[520px] object-contain bg-slate-950" group-hover:scale-[1.01] transition duration-300" loading="lazy" />
+            <img src="assets/hazard-dashboard.png" alt="Real-Time Hazard Report Dashboard" class="w-full h-auto max-h-[520px] object-contain bg-slate-950 group-hover:scale-[1.01] transition duration-300" loading="lazy" />
             <div class="px-4 py-2.5 bg-slate-900/90 border-t border-slate-800 flex items-center justify-between text-xs text-slate-300">
               <span>Hazard Report Dashboard — Executive View</span>
               <i data-lucide="maximize-2" class="w-3.5 h-3.5 text-cyan-400"></i>
             </div>
           </button>
-        </div>        
+        </div>
       </article>
     </div>
   </section>
@@ -455,7 +473,7 @@
     </div>
   </footer>
 
-  <!-- Executive Summary PDF Modal -->
+  <!-- Dynamic PDF Modal -->
   <div id="pdf-modal" class="hidden fixed inset-0 z-[100] flex items-center justify-center bg-black/75 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="pdf-modal-title">
     <div class="w-full max-w-5xl h-[88vh] rounded-2xl bg-slate-900 border border-slate-700 shadow-2xl flex flex-col overflow-hidden">
       <!-- Header -->
@@ -464,7 +482,7 @@
           Executive Summary — Rachmad Kurniadi
         </h3>
         <div class="flex items-center gap-2 shrink-0">
-          <a href="assets/Executive%20Summary%20-%20Rachmad%20Kurniadi%20%28HSE%20BI%20%26%20Risk%20Analytics%29.pdf" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium transition">
+          <a id="pdf-open-link" href="assets/Executive%20Summary%20-%20Rachmad%20Kurniadi%20%28HSE%20BI%20%26%20Risk%20Analytics%29.pdf" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium transition">
             Open in New Tab
           </a>
           <button type="button" onclick="closePdfModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition cursor-pointer" aria-label="Close modal">
@@ -478,8 +496,23 @@
         id="pdf-frame"
         src="assets/Executive%20Summary%20-%20Rachmad%20Kurniadi%20%28HSE%20BI%20%26%20Risk%20Analytics%29.pdf"
         class="w-full flex-1 bg-white"
-        title="Executive Summary PDF">
+        title="PDF Document Viewer">
       </iframe>
+    </div>
+  </div>
+
+  <!-- Image Lightbox Modal -->
+  <div id="img-modal" class="hidden fixed inset-0 z-[110] flex items-center justify-center bg-black/85 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="img-modal-title">
+    <div class="w-full max-w-6xl max-h-[92vh] rounded-2xl bg-slate-900 border border-slate-700 shadow-2xl flex flex-col overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-3 border-b border-slate-800 bg-slate-950/90">
+        <h3 id="img-modal-title" class="text-white font-semibold text-sm truncate pr-4">Dashboard Preview</h3>
+        <button type="button" onclick="closeImgModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition cursor-pointer" aria-label="Close image preview">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="p-2 sm:p-4 overflow-auto flex items-center justify-center bg-slate-950">
+        <img id="img-modal-src" src="" alt="Enlarged dashboard preview" class="max-w-full max-h-[80vh] rounded-lg object-contain" />
+      </div>
     </div>
   </div>
 
@@ -533,6 +566,10 @@
         "cs1.imp.1": "• Reduced manual ad-hoc bottlenecks for management incident reviews.",
         "cs1.imp.2": "• Enabled self-service trend filtering by period, location, and incident category for leadership.",
         "cs1.imp.3": "• Shifted supervision briefings from backward-looking recaps to forward-looking, location-focused interventions.",
+        "cs1.visualLabel": "Dashboard Preview (Synthetic Demo Data — Click to Zoom)",
+        "cs1.docLabel": "Technical Documentation (PDF)",
+        "cs1.docDesc": "Summary of the machine learning anomaly detection & 7/14-day risk prediction system.",
+        "cs1.docBtn": "View Document",
         "cs1.privacy": "All future visuals and demo previews for this case study use synthetic demo data replicating general statistical patterns. No proprietary or confidential company records are published.",
         "cs2.tag1": "Operational BI",
         "cs2.tag2": "Database Integration • Power BI • Leading Indicators",
@@ -546,6 +583,7 @@
         "cs2.imp.1": "• Direct, on-demand executive access to leading indicators.",
         "cs2.imp.2": "• Clear visibility into overdue controls and recurring field exposure zones.",
         "cs2.imp.3": "• Faster, data-backed decisions in daily and weekly HSE reviews.",
+        "cs2.visualLabel": "Dashboard Preview (Synthetic Demo Data — Click to Zoom)",
         "tech.kicker": "Core Competencies",
         "tech.heading": "HSE Governance & Data Analytics Stack",
         "tech.hseTitle": "HSE Standards & Frameworks",
@@ -554,9 +592,7 @@
         "about.heading": "About Rachmad Kurniadi",
         "about.body": "HSE professional with 15+ years of experience implementing management systems, compliance auditing, and operational risk control across mining, ship construction, and industrial operations. I combine field HSE judgment with data analytics and machine learning so technology solves real safety problems—not just theoretical dashboards.",
         "contact.heading": "Open for HSE Leadership, Analytics & Advisory Discussions",
-        "footer.text": "© 2026 Rachmad Kurniadi. All charts, location labels, and metrics shown in demo previews are anonymized or synthetic for confidentiality compliance.",
-        "cs1.visualLabel": "Dashboard Preview (Synthetic Demo Data — Click to Zoom)",
-        "cs2.visualLabel": "Dashboard Preview (Synthetic Demo Data — Click to Zoom)"
+        "footer.text": "© 2026 Rachmad Kurniadi. All charts, location labels, and metrics shown in demo previews are anonymized or synthetic for confidentiality compliance."
       },
       id: {
         "nav.overview": "Ringkasan",
@@ -605,6 +641,10 @@
         "cs1.imp.1": "• Mengurangi hambatan laporan manual ad-hoc untuk rapat evaluasi manajemen.",
         "cs1.imp.2": "• Memberikan akses self-service bagi eksekutif untuk memfilter tren berdasarkan periode, lokasi, dan kategori insiden.",
         "cs1.imp.3": "• Menggeser koordinasi HSE dari sekadar evaluasi masa lalu ke intervensi pencegahan berbasis lokasi prioritas.",
+        "cs1.visualLabel": "Pratinjau Dashboard (Data Sintetis Demo — Klik untuk Perbesar)",
+        "cs1.docLabel": "Dokumentasi Teknis (PDF)",
+        "cs1.docDesc": "Ringkasan sistem machine learning anomaly detection & prediksi risiko 7/14 hari.",
+        "cs1.docBtn": "Lihat Dokumen",
         "cs1.privacy": "Seluruh visual dan pratinjau demo untuk studi kasus ini menggunakan data sintetis (dummy data) yang meniru pola statistik umum. Tidak ada data rahasia perusahaan yang dipublikasikan.",
         "cs2.tag1": "Operational BI",
         "cs2.tag2": "Integrasi Database • Power BI • Leading Indicators",
@@ -618,6 +658,7 @@
         "cs2.imp.1": "• Akses langsung manajemen dan eksekutif ke leading indicator tanpa menunggu rekap manual.",
         "cs2.imp.2": "• Visibilitas jelas terhadap temuan tertunda (overdue) dan area paparan risiko berulang.",
         "cs2.imp.3": "• Pengambilan keputusan lebih cepat dalam rapat harian maupun mingguan HSE.",
+        "cs2.visualLabel": "Pratinjau Dashboard (Data Sintetis Demo — Klik untuk Perbesar)",
         "tech.kicker": "Kompetensi Utama",
         "tech.heading": "Tata Kelola HSE & Analitik Data",
         "tech.hseTitle": "Standar & Kerangka Kerja HSE",
@@ -626,9 +667,7 @@
         "about.heading": "Tentang Rachmad Kurniadi",
         "about.body": "Profesional HSE dengan pengalaman lebih dari 15 tahun dalam implementasi sistem manajemen, audit kepatuhan, dan pengendalian risiko operasional di sektor pertambangan, konstruksi kapal, dan industri. Saya menggabungkan pengalaman praktis HSE lapangan dengan analisis data dan machine learning agar teknologi benar-benar menjawab kebutuhan keselamatan kerja, bukan sekadar menghasilkan grafik.",
         "contact.heading": "Terbuka untuk Diskusi Kepemimpinan HSE, Analitik Data & Konsultasi",
-        "footer.text": "© 2026 Rachmad Kurniadi. Seluruh grafik, nama lokasi, dan angka pada tampilan demo telah dianonimkan atau menggunakan data sintetis untuk menjaga kerahasiaan data.",
-        "cs1.visualLabel": "Pratinjau Dashboard (Data Sintetis Demo — Klik untuk Perbesar)",
-        "cs2.visualLabel": "Pratinjau Dashboard (Data Sintetis Demo — Klik untuk Perbesar)"
+        "footer.text": "© 2026 Rachmad Kurniadi. Seluruh grafik, nama lokasi, dan angka pada tampilan demo telah dianonimkan atau menggunakan data sintetis untuk menjaga kerahasiaan data."
       }
     };
 
@@ -653,51 +692,39 @@
       });
     }
 
-    // PDF Modal controls
-    function openPdfModal() {
+    // Dynamic PDF Modal controls
+    function openPdfModal(url, title) {
       const modal = document.getElementById('pdf-modal');
+      const frame = document.getElementById('pdf-frame');
+      const heading = document.getElementById('pdf-modal-title');
+      const openLink = document.getElementById('pdf-open-link');
+      if (!modal || !frame) return;
+
+      if (url) {
+        frame.src = url;
+        if (openLink) openLink.href = url;
+      }
+      if (title && heading) {
+        heading.textContent = title;
+      }
+
       modal.classList.remove('hidden');
       document.body.classList.add('overflow-hidden');
     }
 
     function closePdfModal() {
       const modal = document.getElementById('pdf-modal');
+      if (!modal) return;
       modal.classList.add('hidden');
       document.body.classList.remove('overflow-hidden');
     }
 
-    document.getElementById('pdf-modal').addEventListener('click', (e) => {
-      if (e.target.id === 'pdf-modal') closePdfModal();
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closePdfModal();
-    });
-
-    // Mobile menu toggle
-    const mobileBtn = document.getElementById('mobile-menu-btn');
-    const mobileMenu = document.getElementById('mobile-menu');
-    mobileBtn.addEventListener('click', () => {
-      mobileMenu.classList.toggle('hidden');
-    });
-    mobileMenu.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
-    });
-
-    <!-- Image Lightbox Modal -->
-    <div id="img-modal" class="hidden fixed inset-0 z-[110] flex items-center justify-center bg-black/85 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="img-modal-title">
-      <div class="w-full max-w-6xl max-h-[92vh] rounded-2xl bg-slate-900 border border-slate-700 shadow-2xl flex flex-col overflow-hidden">
-        <div class="flex items-center justify-between px-5 py-3 border-b border-slate-800 bg-slate-950/90">
-          <h3 id="img-modal-title" class="text-white font-semibold text-sm truncate pr-4">Dashboard Preview</h3>
-          <button type="button" onclick="closeImgModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition cursor-pointer" aria-label="Close image preview">
-            <i data-lucide="x" class="w-5 h-5"></i>
-          </button>
-        </div>
-        <div class="p-2 sm:p-4 overflow-auto flex items-center justify-center bg-slate-950">
-          <img id="img-modal-src" src="" alt="Enlarged dashboard preview" class="max-w-full max-h-[80vh] rounded-lg object-contain" />
-        </div>
-      </div>
-    </div>
+    const pdfModalEl = document.getElementById('pdf-modal');
+    if (pdfModalEl) {
+      pdfModalEl.addEventListener('click', (e) => {
+        if (e.target.id === 'pdf-modal') closePdfModal();
+      });
+    }
 
     // Image Lightbox controls
     function openImgModal(src, title) {
@@ -729,13 +756,24 @@
       });
     }
 
+    // Close modals with Escape key
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         closePdfModal();
         closeImgModal();
       }
     });
-    
+
+    // Mobile menu toggle
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
     // Initialize Lucide icons
     lucide.createIcons();
   </script>
