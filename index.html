@@ -110,11 +110,10 @@
             <span data-i18n="hero.btnPrimary">Explore Case Studies</span>
             <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
           </a>
-          <!-- Ganti href="#" dengan tautan file PDF Executive Summary Anda -->
-          <a href="Executive%20Summary%20-%20Rachmad%20Kurniadi%20%28HSE%20BI%20%26%20Risk%20Analytics%29.pdf" target="_blank" rel="noopener noreferrer" download class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-white font-semibold text-sm transition">
+          <button type="button" onclick="openPdfModal()" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-white font-semibold text-sm transition cursor-pointer">
             <i data-lucide="file-text" class="w-4 h-4 text-emerald-400"></i>
-            <span data-i18n="hero.btnSecondary">Download Executive Summary (PDF)</span>
-          </a>
+            <span data-i18n="hero.btnSecondary">View Executive Summary (PDF)</span>
+          </button>
         </div>
       </div>
 
@@ -401,6 +400,34 @@
     </div>
   </footer>
 
+  <!-- Executive Summary PDF Modal -->
+  <div id="pdf-modal" class="hidden fixed inset-0 z-[100] flex items-center justify-center bg-black/75 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="pdf-modal-title">
+    <div class="w-full max-w-5xl h-[88vh] rounded-2xl bg-slate-900 border border-slate-700 shadow-2xl flex flex-col overflow-hidden">
+      <!-- Header -->
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-slate-800 bg-slate-950/80">
+        <h3 id="pdf-modal-title" class="text-white font-semibold text-sm sm:text-base truncate pr-4">
+          Executive Summary — Rachmad Kurniadi
+        </h3>
+        <div class="flex items-center gap-2 shrink-0">
+          <a href="Executive%20Summary%20-%20Rachmad%20Kurniadi%20%28HSE%20BI%20%26%20Risk%20Analytics%29.pdf" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium transition">
+            Open in New Tab
+          </a>
+          <button type="button" onclick="closePdfModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition cursor-pointer" aria-label="Close modal">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- PDF Viewer -->
+      <iframe
+        id="pdf-frame"
+        src="Executive%20Summary%20-%20Rachmad%20Kurniadi%20%28HSE%20BI%20%26%20Risk%20Analytics%29.pdf"
+        class="w-full flex-1 bg-white"
+        title="Executive Summary PDF">
+      </iframe>
+    </div>
+  </div>
+
   <!-- Translations & Interactive Logic -->
   <script>
     const translations = {
@@ -414,7 +441,7 @@
         "hero.headline": "Turning 10 Years of HSE Data Into Proactive Risk Decisions",
         "hero.subheadline": "I help industrial, mining, and construction operations move beyond reactive Excel spreadsheets—building Business Intelligence dashboards, anomaly detection, and predictive risk models anchored in Zero Harm and ISO 45001 discipline.",
         "hero.btnPrimary": "Explore Case Studies",
-        "hero.btnSecondary": "Download Executive Summary (PDF)",
+        "hero.btnSecondary": "View Executive Summary (PDF)",
         "cap.1.title": "HSE Governance & Field Context",
         "cap.1.desc": "15+ years across mining, ship construction, and industrial sectors. ISO 45001 Lead Auditor focused on risk-based thinking and practical operational controls.",
         "cap.2.title": "HSE Business Intelligence",
@@ -482,7 +509,7 @@
         "hero.headline": "Mengubah 10 Tahun Data HSE Menjadi Keputusan Pencegahan Risiko",
         "hero.subheadline": "Saya membantu operasional pertambangan, konstruksi kapal, dan industri beralih dari laporan Excel reaktif ke sistem Business Intelligence, deteksi anomali, dan prediksi risiko yang berlandaskan prinsip Zero Harm serta ISO 45001.",
         "hero.btnPrimary": "Lihat Studi Kasus",
-        "hero.btnSecondary": "Unduh Ringkasan Eksekutif (PDF)",
+        "hero.btnSecondary": "Lihat Ringkasan Eksekutif (PDF)",
         "cap.1.title": "Tata Kelola & Konteks Lapangan HSE",
         "cap.1.desc": "Pengalaman lebih dari 15 tahun di sektor pertambangan, galangan kapal, dan industri. Lead Auditor ISO 45001 dengan fokus pada risk-based thinking dan kontrol operasional nyata.",
         "cap.2.title": "HSE Business Intelligence",
@@ -562,6 +589,27 @@
         }
       });
     }
+
+    // PDF Modal controls
+    function openPdfModal() {
+      const modal = document.getElementById('pdf-modal');
+      modal.classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closePdfModal() {
+      const modal = document.getElementById('pdf-modal');
+      modal.classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    document.getElementById('pdf-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'pdf-modal') closePdfModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closePdfModal();
+    });
 
     // Mobile menu toggle
     const mobileBtn = document.getElementById('mobile-menu-btn');
