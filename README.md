@@ -1,7 +1,7 @@
 # HSE Business Intelligence & Risk Analytics Portfolio
 
 **Live Portfolio:** [https://rachmadkurniadi-ruby.github.io](https://rachmadkurniadi-ruby.github.io)  
-**Executive Summary (PDF):** [Download PDF](./assets/Executive%20Summary%20-%20Rachmad%20Kurniadi%20%28HSE%20BI%20%26%20Risk%20Analytics%29.pdf)
+**Executive Summary (PDF):** [Download PDF](/assets/Executive%20Summary%20-%20Rachmad%20Kurniadi%20%28HSE%20BI%20%26%20Risk%20Analytics%29.pdf)
 
 > **Turning 10+ years of operational safety data into proactive, executive-ready risk decisions.**
 
