@@ -1,7 +1,8 @@
 # HSE Business Intelligence & Risk Analytics Portfolio
 
 **Live Portfolio:** [https://rachmadkurniadi-ruby.github.io](https://rachmadkurniadi-ruby.github.io)  
-**Executive Summary (PDF):** [Download PDF](/assets/Executive%20Summary%20-%20Rachmad%20Kurniadi%20%28HSE%20BI%20%26%20Risk%20Analytics%29.pdf)
+**Executive Summary (PDF):** [Download PDF](./assets/Executive%20Summary%20-%20Rachmad%20Kurniadi%20%28HSE%20BI%20%26%20Risk%20Analytics%29.pdf)  
+**Technical Documentation (PDF):** [RMS OHS Risk Prediction System](./assets/RMS%20OHS%20Risk%20Prediction%20System.pdf)
 
 > **Turning 10+ years of operational safety data into proactive, executive-ready risk decisions.**
 
@@ -32,6 +33,7 @@ I am **Rachmad Kurniadi**, an HSE Data & Business Intelligence Specialist with *
   3. **Diagnostic ML (Anomaly Detection):** Built an unsupervised machine learning model to flag unusual incident spikes masked by monthly averages.
   4. **Predictive ML (7 & 14-Day Risk Forecasting):** Developed a short-horizon risk scoring model highlighting high-exposure locations over the next 7 and 14 days to prioritize field supervision.
 * **Outcome:** Eliminated manual reporting bottlenecks for leadership reviews and shifted supervision briefings from backward-looking recaps to forward-looking, location-focused interventions.
+* **Documentation:** [RMS OHS Risk Prediction System (PDF)](./assets/RMS%20OHS%20Risk%20Prediction%20System.pdf)
 
 ### 2. Real-Time Leading Indicator & Hazard Reporting Intelligence
 *Database Integration • Power BI • Leading Indicators*
@@ -42,19 +44,24 @@ I am **Rachmad Kurniadi**, an HSE Data & Business Intelligence Specialist with *
 
 ---
 
-## Technical Stack & HSE Standards
+## Technical Stack & Core Competencies
 
 | Domain | Tools & Frameworks |
 | :--- | :--- |
-| **HSE & Governance** | ISO 45001:2018 (Lead Auditor), Zero Harm, Risk-Based Thinking, ICAM Investigation, SCAT/RCA, OSHA LOTO, PTW, Industrial Environmental Compliance (WWTP / PERTEK / RINTEK) |
-| **BI & Data Engineering** | Power BI, SQL, Azure, Database Integration, Data Cleaning & Standardization |
-| **Analytics & Automation** | Python, Machine Learning (Anomaly Detection & Time-Series Risk Forecasting), Google Apps Script, GitHub Pages |
+| **HSE & Governance** | ISO 45001:2018 (Lead Auditor), ISO 14001:2015, ISO 9001:2015, Zero Harm, TRIR/LTIR Tracking, Leading & Lagging Indicators, PTW, HAZOP/HAZID, Bowtie Analysis, SCAT/RCA Analytics, Hazard Observation Analytics, Incident Investigation, OSHA LOTO, Environmental Permitting & ESG, WWTP / PERTEK / RINTEK |
+| **Data Analytics & BI Engineering** | Power BI (Data Modeling), SQL, Azure, Python for Data Analysis, Advanced Excel, SharePoint, Automated KPI Reporting, Trend & Root Cause Analytics |
+| **ML & Automation** | Anomaly Detection, Time-Series Forecasting, Google Apps Script, GitHub Pages |
 
 ---
 
 ## Repository Structure
 
 ```text
-├── index.html                                                           # Bilingual (EN/ID) single-page portfolio
-├── Executive Summary - Rachmad Kurniadi (HSE BI & Risk Analytics).pdf   # Downloadable 1-page Executive Summary
-└── README.md                                                            # Repository overview & documentation
+├── assets/
+│   ├── Executive Summary - Rachmad Kurniadi (HSE BI & Risk Analytics).pdf
+│   ├── RMS OHS Risk Prediction System.pdf
+│   ├── incident-dashboard.png
+│   ├── incident-dashboard-2.png
+│   └── hazard-dashboard.png
+├── index.html   # Bilingual (EN/ID) single-page portfolio
+└── README.md    # Repository overview & documentation
